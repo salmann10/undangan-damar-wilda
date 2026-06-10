@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Pernikahan - Damar & Farah</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Alpine.js (Reactive State Management) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Tailwind & Custom Styles Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                50: '#fffdf5',
+                100: '#fdf5df',
+                200: '#f5e4bc',
+                300: '#eecf8d',
+                400: '#e4b857',
+                500: '#d4af37',
+                600: '#b89228',
+                700: '#94711c',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      .font-cinzel { font-family: 'Cinzel', serif; }
+      .font-signature { font-family: 'Great Vibes', cursive; }
+      .font-serif { font-family: 'Playfair Display', serif; }
+      .font-sans { font-family: 'Inter', sans-serif; }
+
+      /* Prevent default scroll bar width in Chrome and Safari */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #022c22;
+        color: #ffffff;
+        overflow-x: hidden;
+      }
+
+      /* Glassmorphism styling rules */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      }
+
+      .glass-item {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 2px 4px 0 rgba(255, 255, 255, 0.05);
+      }
+
+      .bg-glow-radial {
+        background-image: radial-gradient(circle at 20% 20%, #d4af37 0%, transparent 40%), 
+                          radial-gradient(circle at 80% 80%, #10b981 0%, transparent 40%);
+      }
+
+      /* Animations */
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(1deg); }
+      }
+      .animate-float-slow {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes pulse-gold {
+        0%, 100% {
+          box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 16px 2.5px rgba(212, 175, 55, 0.7);
+        }
+      }
+      .pulse-gold-glow {
+        animation: pulse-gold 2s infinite;
+      }
+    </style>
+  </head>
+  <body x-data="invitationState()" :class="{ 'h-screen overflow-hidden': !isOpened }" class="relative selection:bg-emerald-800 selection:text-gold-200">
+
+    <!-- Background glowing spots -->
+    <div x-show="isOpened" x-transition:enter="transition ease-out duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-30" class="fixed inset-0 bg-glow-radial opacity-30 pointer-events-none z-0"></div>
+
+    <!-- Background Music Holder (Acoustic loop) -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="music/lagu.mp3.mp3" type="audio/mpeg">
+      </audio>
+
+    <!-- 1. FULL-SCREEN OPENING COVER CURTAIN -->
+    <div 
+      x-show="!isOpened" 
+      x-transition:leave="transition ease-in duration-800" 
+      x-transition:leave-start="opacity-100 transform translate-y-0" 
+      x-transition:leave-end="opacity-0 transform -translate-y-full" 
+      class="fixed inset-0 z-[100] flex flex-col items-center justify-between text-center overflow-hidden bg-[#022c22] text-white px-6 py-12 select-none"
+    >
+      <!-- Glowing background overlay -->
+      <div class="absolute inset-0 bg-glow-radial opacity-25 pointer-events-none"></div>
+
+      <!-- Top Border Accent -->
+      <div class="relative w-full max-w-md flex flex-col items-center pt-4">
+        <span class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold-500 to-transparent"></span>
+        <div class="text-[10px] md:text-xs tracking-[0.3em] uppercase text-gold-400 mt-2 font-cinzel">
+          Maha Suci Allah
+        </div>
+      </div>
+
+      <!-- Main Envelope Frame -->
+      <div class="relative w-full max-w-md py-12 px-6 flex flex-col items-center glass-panel rounded-[35px] border border-white/10 shadow-2xl">
+        <!-- Corner decorations -->
+        <div class="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-gold-500/40 rounded-tl-[35px] m-3"></div>
+        <div class="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-gold-500/40 rounded-br-[35px] m-3"></div>
+
+        <!-- Signature Initials -->
+        <h2 class="font-signature text-7xl md:text-8xl text-gold-500 animate-float-slow leading-none select-none">
+          D &amp; F
+        </h2>
+
+        <!-- Names -->
+        <h1 class="font-cinzel text-2xl md:text-3xl font-light tracking-wide text-white leading-snug mt-6 italic">
+          Damar <span class="text-gold-500 not-italic font-normal">&amp;</span> Wilda
+        </h1>
+
+        <div class="flex items-center gap-3 w-32 my-5">
+          <span class="h-[1px] flex-1 bg-white/20"></span>
+          <span class="w-1.5 h-1.5 rotate-45 bg-gold-400 animate-pulse"></span>
+          <span class="h-[1px] flex-1 bg-white/20"></span>
+        </div>
+
+        <p class="font-sans text-[11px] md:text-xs uppercase tracking-[0.25em] text-slate-300">
+          Sabtu, 13 Juni 2026
+        </p>
+      </div>
+
+      <!-- Guest Box and Call to Action -->
+      <div class="relative w-full max-w-sm flex flex-col items-center">
+        <p class="font-sans text-xs tracking-wider text-emerald-100/70 mb-2 italic">
+          Kepada Yth. Bapak/Ibu/Saudara/i:
+        </p>
+
+        <div class="w-full glass-item rounded-[20px] border border-white/5 px-5 py-4 mb-6 shadow-inner text-center">
+          <h3 class="font-serif text-lg md:text-xl font-medium text-gold-300 capitalize tracking-wide" x-text="guestName || 'Tamu Undangan'">
+            Tamu Undangan
+          </h3>
+          <template x-if="guestName">
+            <p class="text-[10px] text-emerald-200/40 mt-1 italic tracking-wider">
+              *Tanpa Mengurangi Rasa Hormat
+            </p>
+          </template>
+        </div>
+
+        <button 
+          @click="openInvitation" 
+          class="group relative flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 px-8 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-emerald-950 shadow-[0_4px_25px_rgba(212,175,55,0.4)] hover:scale-105 active:scale-95 transition-all duration-300 pulse-gold-glow cursor-pointer"
+        >
+          <i data-lucide="mail" class="h-4 w-4 text-emerald-900 group-hover:rotate-12 transition-transform duration-300"></i>
+          <span>Buka Undangan</span>
+          <span class="absolute inset-0 block w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
+        </button>
+      </div>
+
+      <div class="relative text-[9px] uppercase tracking-widest text-emerald-300/30 font-sans font-medium">
+        Emerald White Luxury &bull; Frosted Glass Edition
+      </div>
+    </div>
+
+
+    <!-- 2. MAIN ACTIVE LAYOUT CONTENT -->
+    <div x-show="isOpened" x-transition:enter="transition opacity ease-out duration-1000" class="relative z-10 w-full min-h-screen">
+      
+      <!-- HERO HEADER SECTION -->
+      <section id="banner" class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden py-24 px-6 border-b border-white/5">
+        <!-- Leaf border lines -->
+        <div class="absolute top-10 left-10 w-24 h-24 border-t-2 border-l-2 border-gold-500/40 rounded-tl-3xl pointer-events-none"></div>
+        <div class="absolute top-10 right-10 w-24 h-24 border-t-2 border-r-2 border-gold-500/40 rounded-tr-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-24 h-24 border-b-2 border-l-2 border-gold-500/40 rounded-bl-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-24 h-24 border-b-2 border-r-2 border-gold-500/40 rounded-br-3xl pointer-events-none"></div>
+
+        <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
+
+        <!-- Frame inside banner -->
+        <div class="relative max-w-2xl mx-auto flex flex-col items-center text-center p-8 md:p-12 border border-white/10 rounded-[35px] glass-panel shadow-2xl w-full">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 glass-item px-4 border border-white/10 rounded-full py-1 text-[9px] md:text-[10px] tracking-[0.25em] uppercase text-gold-400 font-cinzel font-semibold select-none">
+            Pernikahan Suci
+          </div>
+
+          <p class="font-sans text-[11px] md:text-xs tracking-[0.3em] uppercase text-gold-400 font-bold mb-4">
+            Tasyakuran Akad Nikah
+          </p>
+
+          <h1 class="font-signature text-7xl md:text-9xl text-gold-500 mb-6 select-none animate-float-slow leading-none">
+            Damar &amp; Wilda
+          </h1>
+
+          <div class="flex flex-col items-center mb-8">
+            <h2 class="font-cinzel text-xl md:text-2xl font-bold tracking-[0.2em] text-white uppercase leading-snug">
+              M. Damar Massaid
+            </h2>
+            <div class="flex items-center gap-3 my-2.5">
+              <span class="h-[1px] w-8 bg-white/20"></span>
+              <i data-lucide="heart" class="h-4.5 w-4.5 text-gold-500 fill-gold-500/25"></i>
+              <span class="h-[1px] w-8 bg-white/20"></span>
+            </div>
+            <h2 class="font-cinzel text-xl md:text-2xl font-bold tracking-[0.2em] text-white uppercase leading-snug">
+              Farah Wilda Tsania
+            </h2>
+          </div>
+
+          <div class="mt-4 pt-6 border-t border-white/10 w-full">
+            <span class="inline-block p-1 bg-white/10 border border-white/5 rounded-full px-5 text-[10px] md:text-[11px] font-semibold text-gold-300 uppercase tracking-widest font-sans mb-3">
+              Sabtu, 13 Juni 2026
+            </span>
+            <p class="font-serif text-sm font-medium text-gold-100 tracking-wide">
+              Sego Dalem, Pekalongan
+            </p>
+            <p class="font-sans text-[10px] text-slate-300 tracking-wider mt-1">
+              Jawa Tengah, Indonesia
+            </p>
+          </div>
+        </div>
+
+        <div class="absolute bottom-10 flex flex-col items-center gap-1.5 pointer-events-none">
+          <span class="font-sans text-[9px] uppercase tracking-[0.2em] text-gold-400 font-bold">
+            Scroll ke Bawah
+          </span>
+          <div class="w-[1.5px] h-10 bg-gradient-to-b from-gold-500 to-transparent"></div>
+        </div>
+      </section>
+
+      <!-- COUPLE SECTION -->
+      <section id="couple" class="relative py-24 px-6 overflow-hidden bg-transparent">
+        <div class="absolute top-0 left-0 w-48 h-48 bg-gold-400/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-4xl mx-auto flex flex-col items-center text-center">
+          <div class="max-w-2xl px-6 py-8 mb-16 rounded-[24px] glass-panel border border-white/10 shadow-lg">
+            <p class="font-serif text-2xl text-gold-300 mb-4 tracking-wide italic">
+              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </p>
+            <p class="font-sans text-[11px] md:text-xs uppercase tracking-[0.2em] text-gold-400 mb-6 font-semibold">
+              Ar-Rum Ayat 21
+            </p>
+            <p class="font-serif text-[13px] md:text-sm text-slate-200 leading-relaxed italic">
+              &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir.&rdquo;
+            </p>
+            <div class="w-16 h-[1px] bg-gold-400/30 mx-auto mt-6"></div>
+          </div>
+
+          <div class="mb-12">
+            <h2 class="font-cinzel text-lg md:text-xl tracking-[0.3em] uppercase text-gold-400 font-bold mb-3">
+              Assalamu'alaikum Wr. Wb.
+            </h2>
+            <p class="max-w-lg mx-auto font-sans text-xs md:text-sm text-slate-300 leading-relaxed px-4">
+              Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan putra-putri kami:
+            </p>
+          </div>
+
+          <!-- Dynamic grid showing groom and bride profiles side-by-side -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 w-full relative pt-8">
+            <div class="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none">
+              <div class="flex flex-col items-center">
+                <div class="h-24 w-[1px] bg-gradient-to-b from-transparent via-gold-500 to-transparent"></div>
+                <div class="my-2 p-2 rounded-full border border-white/10 bg-white/15 backdrop-blur-md shadow-sm">
+                  <i data-lucide="heart" class="h-4 w-4 text-gold-400 fill-gold-500/20"></i>
+                </div>
+                <div class="h-24 w-[1px] bg-gradient-to-b from-transparent via-gold-500 to-transparent"></div>
+              </div>
+            </div>
+
+            <!-- Groom Profile Card -->
+            <div class="flex flex-col items-center glass-panel p-8 rounded-[35px] border border-white/10 shadow-xl w-full">
+              <div class="relative w-36 h-36 rounded-full border border-gold-500/30 bg-white/10 flex items-center justify-center shadow-lg mb-6 group overflow-hidden">
+                <div class="absolute inset-1 rounded-full border border-white/5"></div>
+                <span class="font-signature text-7xl text-gold-400 mt-2 transform group-hover:scale-110 transition-transform duration-500">
+                  D
+                </span>
+                <div class="absolute inset-0 border-2 border-transparent border-t-gold-500/40 rounded-full animate-[spin_10s_linear_infinite]"></div>
+              </div>
+
+              <h3 class="font-cinzel text-xl font-bold text-white tracking-wider">
+                M. Damar Massaid
+              </h3>
+              <p class="font-sans text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold mt-1 mb-3">
+                Mempelai Pria
+              </p>
+              <p class="font-sans text-xs text-slate-300 max-w-xs leading-relaxed">
+                Putra Pertama dari <br />
+                <b class="text-white font-semibold">Bapak H. Ahmad Massaid</b> <br /> &amp; <br />
+                <b class="text-white font-semibold">Ibu Hj. Siti Aminah</b>
+              </p>
+            </div>
+
+            <div class="md:hidden flex items-center justify-center my-4">
+              <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-gold-500"></div>
+              <i data-lucide="heart" class="h-5 w-5 text-gold-400 fill-gold-500/20 mx-3 animate-pulse"></i>
+              <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-gold-500"></div>
+            </div>
+
+            <!-- Bride Profile Card -->
+            <div class="flex flex-col items-center glass-panel p-8 rounded-[35px] border border-white/10 shadow-xl w-full">
+              <div class="relative w-36 h-36 rounded-full border border-gold-500/30 bg-white/10 flex items-center justify-center shadow-lg mb-6 group overflow-hidden">
+                <div class="absolute inset-1 rounded-full border border-white/5"></div>
+                <span class="font-signature text-7xl text-gold-400 mt-2 transform group-hover:scale-110 transition-transform duration-500">
+                  W
+                </span>
+                <div class="absolute inset-0 border-2 border-transparent border-b-gold-500/40 rounded-full animate-[spin_12s_linear_infinite]"></div>
+              </div>
+
+              <h3 class="font-cinzel text-xl font-bold text-white tracking-wider">
+                Farah Wilda Tsania
+              </h3>
+              <p class="font-sans text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold mt-1 mb-3">
+                Mempelai Wanita
+              </p>
+              <p class="font-sans text-xs text-slate-300 max-w-xs leading-relaxed">
+                Putri Kedua dari <br />
+                <b class="text-white font-semibold">Bapak H. Wildan Basri</b> <br /> &amp; <br />
+                <b class="text-white font-semibold">Ibu Hj. Tsania Hasanah</b>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COUNTDOWN TIMER SECTION -->
+      <section class="py-16 px-6 bg-emerald-950/20 border-y border-white/5 relative">
+        <div class="max-w-xl mx-auto flex flex-col items-center text-center">
+          <p class="font-sans text-[11px] uppercase tracking-[0.25em] text-gold-400 mb-6 font-semibold">
+            Menghitung Hari Bahagia
+          </p>
+
+          <div class="flex items-center gap-3 md:gap-4 justify-center">
+            <!-- Days Card -->
+            <div class="relative flex flex-col items-center justify-center w-18 h-18 md:w-24 md:h-24 rounded-2xl border border-white/10 glass-panel shadow-xl">
+              <span class="absolute top-1.5 left-1.5 w-1.5 h-1.5 border-t border-l border-gold-500/50"></span>
+              <span class="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 border-b border-r border-gold-500/50"></span>
+              <span class="font-cinzel text-xl md:text-3xl font-bold text-gold-400" x-text="timer.days">00</span>
+              <span class="font-sans text-[9px] md:text-xs uppercase tracking-widest text-slate-300 mt-1">Hari</span>
+            </div>
+            <!-- Hours Card -->
+            <div class="relative flex flex-col items-center justify-center w-18 h-18 md:w-24 md:h-24 rounded-2xl border border-white/10 glass-panel shadow-xl">
+              <span class="absolute top-1.5 left-1.5 w-1.5 h-1.5 border-t border-l border-gold-500/50"></span>
+              <span class="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 border-b border-r border-gold-500/50"></span>
+              <span class="font-cinzel text-xl md:text-3xl font-bold text-gold-400" x-text="timer.hours">00</span>
+              <span class="font-sans text-[9px] md:text-xs uppercase tracking-widest text-slate-300 mt-1">Jam</span>
+            </div>
+            <!-- Minutes Card -->
+            <div class="relative flex flex-col items-center justify-center w-18 h-18 md:w-24 md:h-24 rounded-2xl border border-white/10 glass-panel shadow-xl">
+              <span class="absolute top-1.5 left-1.5 w-1.5 h-1.5 border-t border-l border-gold-500/50"></span>
+              <span class="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 border-b border-r border-gold-500/50"></span>
+              <span class="font-cinzel text-xl md:text-3xl font-bold text-gold-400" x-text="timer.minutes">00</span>
+              <span class="font-sans text-[9px] md:text-xs uppercase tracking-widest text-slate-300 mt-1">Menit</span>
+            </div>
+            <!-- Seconds Card -->
+            <div class="relative flex flex-col items-center justify-center w-18 h-18 md:w-24 md:h-24 rounded-2xl border border-white/10 glass-panel shadow-xl">
+              <span class="absolute top-1.5 left-1.5 w-1.5 h-1.5 border-t border-l border-gold-500/50"></span>
+              <span class="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 border-b border-r border-gold-500/50"></span>
+              <span class="font-cinzel text-xl md:text-3xl font-bold text-gold-400" x-text="timer.seconds">00</span>
+              <span class="font-sans text-[9px] md:text-xs uppercase tracking-widest text-slate-300 mt-1">Detik</span>
+            </div>
+          </div>
+
+          <!-- Add to calendar button -->
+          <button 
+            @click="saveDate" 
+            class="mt-8 flex items-center gap-2 rounded-full border border-white/10 glass-item hover:bg-white/10 text-gold-300 hover:text-gold-400 px-6 py-2.5 text-xs font-semibold tracking-wider uppercase shadow-md transition-all duration-300 cursor-pointer"
+          >
+            <i data-lucide="calendar" class="h-4 w-4"></i>
+            <span>Simpan Tanggal</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- EVENTS DETAILS SECTION -->
+      <section id="events" class="relative py-24 px-6 bg-transparent text-white overflow-hidden border-b border-white/5">
+        <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#d4af37_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="relative max-w-4xl mx-auto flex flex-col items-center">
+          <div class="text-center mb-16">
+            <span class="font-signature text-5xl text-gold-500 block mb-2">Save the Date</span>
+            <h2 class="font-cinzel text-2xl md:text-3xl font-bold tracking-[0.25em] text-white uppercase">
+              Agenda Acara
+            </h2>
+            <div class="flex items-center justify-center gap-2 mt-4">
+              <span class="h-[1px] w-8 bg-white/20"></span>
+              <span class="w-1.5 h-1.5 rotate-45 bg-gold-500 animate-pulse"></span>
+              <span class="h-[1px] w-8 bg-white/20"></span>
+            </div>
+          </div>
+
+          <!-- Grid details -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 w-full pt-4">
+            
+            <!-- Akad Card -->
+            <div class="relative flex flex-col items-center p-8 md:p-10 rounded-[35px] border border-white/10 glass-panel shadow-2xl">
+              <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-gold-500/30 rounded-tl-[35px] m-2"></div>
+              <div class="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-gold-500/30 rounded-br-[35px] m-2"></div>
+
+              <div class="p-3.5 glass-item border border-white/10 rounded-full mb-6">
+                <i data-lucide="clock" class="h-6 w-6 text-gold-400"></i>
+              </div>
+
+              <h3 class="font-cinzel text-xl font-bold text-white tracking-widest uppercase mb-4">
+                Akad Nikah
+              </h3>
+              <div class="h-[1px] w-12 bg-white/20 mb-6"></div>
+
+              <div class="flex flex-col gap-4 text-center">
+                <div class="flex flex-col items-center gap-1">
+                  <i data-lucide="calendar-days" class="h-4 w-4 text-gold-400 mb-1"></i>
+                  <p class="font-sans text-sm font-semibold text-white">Sabtu, 13 Juni 2026</p>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <i data-lucide="clock-4" class="h-4 w-4 text-gold-400 mb-1"></i>
+                  <p class="font-sans text-sm font-semibold text-white">Pukul 07.00 - 08.00 WIB </p>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-gold-400 mb-1"></i>
+                  <p class="font-serif text-sm font-medium text-gold-200">Kediaman Mempelai Wanita</p>
+                  <p class="font-sans text-[11px] text-slate-300 max-w-xs leading-relaxed mt-1">
+                    Kota Pekalongan, Jawa Tengah
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resepsi Card -->
+            <div class="relative flex flex-col items-center p-8 md:p-10 rounded-[35px] border border-white/10 glass-panel shadow-2xl">
+              <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-gold-500/30 rounded-tl-[35px] m-2"></div>
+              <div class="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-gold-500/30 rounded-br-[35px] m-2"></div>
+
+              <div class="p-3.5 glass-item border border-white/10 rounded-full mb-6">
+                <i data-lucide="navigation" class="h-6 w-6 text-gold-400"></i>
+              </div>
+
+              <h3 class="font-cinzel text-xl font-bold text-white tracking-widest uppercase mb-4">
+                Resepsi
+              </h3>
+              <div class="h-[1px] w-12 bg-white/20 mb-6"></div>
+
+              <div class="flex flex-col gap-4 text-center">
+                <div class="flex flex-col items-center gap-1">
+                  <i data-lucide="calendar-days" class="h-4 w-4 text-gold-400 mb-1"></i>
+                  <p class="font-sans text-sm font-semibold text-white">Sabtu, 13 Juni 2026</p>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <i data-lucide="clock-4" class="h-4 w-4 text-gold-400 mb-1"></i>
+                  <p class="font-sans text-sm font-semibold text-white">Pukul 09.00 WIB - Selesai</p>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-gold-400 mb-1"></i>
+                  <p class="font-serif text-sm font-medium text-gold-200">Sego Dalem Pekalongan</p>
+                  <p class="font-sans text-[11px] text-slate-300 max-w-xs leading-relaxed mt-1">
+                    Sebelah Purimas Pekalongan, Jawa Tengah
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Maps Frame Integration -->
+          <div class="w-full max-w-2xl mt-12 mb-4 p-8 border border-white/10 rounded-[35px] glass-panel flex flex-col items-center text-center shadow-xl">
+            <i data-lucide="map-pin" class="h-6 w-6 text-gold-400 mb-2"></i>
+            <h4 class="font-cinzel text-sm font-bold text-white uppercase tracking-widest mb-2">
+              Tasyakuran Akad Nikah
+            </h4>
+            <p class="font-sans text-xs text-slate-300 max-w-md leading-relaxed mb-6">
+              <b>Sego Dalem Resto</b><br>
+              Jl. H. Agus Salim No.77, Sugihwaras, Kec. Pekalongan Tim., Kota Pekalongan, Jawa Tengah            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3 w-full justify-center">
+              <button 
+                @click="copyAddress" 
+                class="flex items-center justify-center gap-1.5 w-full sm:w-auto rounded-full border border-white/10 glass-item hover:bg-white/10 px-6 py-2.5 text-xs font-semibold tracking-wider uppercase text-gold-300 transition-all duration-300 cursor-pointer"
+              >
+                <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                <span x-text="copiedAddressText">Salin Alamat</span>
+              </button>
+
+              <a 
+                href="https://maps.app.goo.gl/SegoDalemRestoPekalongan" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="flex items-center justify-center gap-2 w-full sm:w-auto rounded-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-emerald-950 px-6 py-2.5 text-xs font-bold tracking-wider uppercase shadow-lg transition-all duration-300 cursor-pointer"
+              >
+                <i data-lucide="compass" class="h-4 w-4 animate-bounce"></i>
+                <span>Google Maps Lokasi</span>
+              </a>
+            </div>
+
+            <!-- Embedded frame -->
+            <div class="w-full mt-6 rounded-[20px] overflow-hidden border border-white/10 shadow-lg h-52 bg-emerald-950/65 relative">
+              <iframe 
+                title="Google Map Sego Dalem"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.0267448834612!2d109.6644026!3d-6.8874134!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e702434fa5ef365%3A0xe54e6ffec5a4b568!2sSego%20Dalem%20Resto!5e0!3m2!1sid!2sid!4v1718012400000!5m2!1sid!2sid" 
+                class="w-full h-full border-0 grayscale opacity-85 contrast-110 focus:outline-none"
+                allowfullscreen="false" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <div class="absolute bottom-2 left-2 bg-emerald-950/90 border border-white/10 rounded-md px-2.5 py-1 text-[9px] text-gold-300 font-sans uppercase tracking-widest">
+                Sego Dalem, Pekalongan
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- WEDDING GIFTS SECTION -->
+      <section id="gifts" class="relative py-24 px-6 bg-transparent overflow-hidden text-center border-b border-white/5">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-3xl mx-auto flex flex-col items-center">
+          <div class="mb-8 p-1">
+            <span class="font-signature text-5xl text-gold-500 block mb-1">Wedding Gift</span>
+            <h2 class="font-cinzel text-xl md:text-2xl font-bold tracking-wide text-white uppercase">
+              Kado Digital &amp; Angpao
+            </h2>
+            <div class="flex items-center justify-center gap-2 mt-4">
+              <span class="h-[1px] w-8 bg-white/20"></span>
+              <span class="w-1.5 h-1.5 rotate-45 bg-gold-500 animate-pulse"></span>
+              <span class="h-[1px] w-8 bg-white/20"></span>
+            </div>
+            <p class="font-sans text-xs text-slate-300 leading-relaxed max-w-md mx-auto mt-4 px-4">
+              Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda bermaksud mengirimkan tanda kasih, Anda dapat menyalurkannya melalui fitur di bawah ini.
+            </p>
+          </div>
+
+          <!-- Collapse Trigger Button -->
+          <button 
+            @click="showGiftDetails = !showGiftDetails" 
+            class="group mt-2 flex items-center gap-2.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 text-emerald-950 px-8 py-3.5 text-xs font-bold tracking-wider uppercase shadow-[0_4px_25px_rgba(212,175,55,0.4)] transition-all duration-300 cursor-pointer pointer-events-auto"
+          >
+            <i data-lucide="gift" class="h-4 w-4 group-hover:rotate-12 transition-transform duration-300"></i>
+            <span x-text="showGiftDetails ? 'Sembunyikan Opsi' : 'Kirim Kado Digital'">Kirim Kado Digital</span>
+          </button>
+
+          <!-- Accounts panel -->
+          <div 
+            x-show="showGiftDetails" 
+            x-transition:enter="transition ease-out duration-500 transform opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-300 transform opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-2xl mt-12 text-left"
+          >
+            <!-- BCA Account Details -->
+            <div class="relative glass-panel border border-white/10 p-6 rounded-[30px] shadow-xl text-left flex flex-col justify-between overflow-hidden text-white">
+              <span class="absolute top-0 right-0 w-16 h-16 bg-white/5 rounded-bl-full"></span>
+              <span class="absolute top-0 left-0 w-1 h-full bg-gold-500"></span>
+
+              <div>
+                <h4 class="font-cinzel text-xs font-bold text-gold-400 tracking-widest uppercase mb-1">
+                  Bank BCA
+                </h4>
+                <div class="h-[1px] w-8 bg-white/10 my-2"></div>
+                <p class="font-sans text-lg font-bold text-white tracking-wider font-mono mt-2 select-all">
+                  3820286927
+                </p>
+                <p class="font-sans text-xs font-medium text-slate-300 mt-1 capitalize">
+                  a/n M. Damar Massaid
+                </p>
+              </div>
+
+              <button 
+                @click="copyToClipboard('3820286927')" 
+                class="mt-6 flex items-center justify-center gap-2 w-full rounded-xl border border-white/10 glass-item hover:bg-white/10 text-gold-300 hover:text-gold-400 px-4 py-2 text-xs font-bold tracking-wide uppercase transition-all duration-300 cursor-pointer"
+              >
+                <i data-lucide="copy" class="h-3.5 w-3.5 text-gold-400"></i>
+                <span x-text="copiedAccount === '3820286927' ? 'Tersalin' : 'Salin Rekening'">Salin Rekening</span>
+              </button>
+            </div>
+
+            <!-- Shipping address card -->
+            <div class="md:col-span-2 relative glass-panel border border-white/10 p-6 rounded-[30px] shadow-xl text-left flex flex-col justify-between overflow-hidden text-white">
+              <span class="absolute top-0 right-0 w-24 h-24 bg-gold-500/5 rounded-bl-full"></span>
+
+              <div class="flex gap-4 items-start">
+                <div class="p-2.5 glass-item border border-white/10 rounded-xl text-gold-400 shrink-0">
+                  <i data-lucide="info" class="h-4 w-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-cinzel text-xs font-bold text-gold-400 tracking-widest uppercase mb-1">
+                    Kirim Kado Fisik
+                  </h4>
+                  <p class="font-sans text-[11px] text-slate-300 mt-2 leading-relaxed">
+                    Kirim parcel / paket fisik kado pesta secara langsung ke alamat Kediaman Mempelai / Sego Dalem Resto Pekalongan (Sebelah Purimas Pekalongan), Pekalongan, Jawa Tengah, Indonesia.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 mt-6 items-center">
+                <button 
+                  @click="copyToClipboard('Sego Dalem Resto, Pekalongan, Jawa Tengah')" 
+                  class="flex items-center justify-center gap-2 w-full sm:w-auto rounded-xl border border-white/10 glass-item hover:bg-[#fff]/10 text-slate-200 hover:text-white px-5 py-2 text-[11px] font-bold tracking-wide uppercase transition-all duration-300 cursor-pointer"
+                >
+                  <i data-lucide="copy" class="h-3.5 w-3.5 text-slate-300"></i>
+                  <span x-text="copiedAccount === 'Sego Dalem Resto, Pekalongan, Jawa Tengah' ? 'Alamat Tersalin!' : 'Salin Alamat Kirim'">Salin Alamat Kirim</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP & GUESTBOOK SECTION -->
+      <section id="rsvp" class="relative py-24 px-6 bg-transparent overflow-hidden border-b border-white/5">
+        <div class="absolute top-20 right-0 w-72 h-72 bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-20 left-0 w-72 h-72 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Left side content & form -->
+          <div class="lg:col-span-5 flex flex-col w-full">
+            <div class="mb-8">
+              <span class="font-signature text-3xl text-gold-500 block mb-1">RSVP</span>
+              <h2 class="font-cinzel text-xl md:text-2xl font-bold tracking-wide text-white uppercase">
+                Konfirmasi Kehadiran
+              </h2>
+              <p class="font-sans text-xs text-slate-300 leading-relaxed mt-2">
+                Merupakan suatu kehormatan jika Bapak/Ibu/Saudara/i dapat meresmikan permohonan restu dengan mengisi kehadiran di bawah ini.
+              </p>
+            </div>
+
+            <!-- RSVP Form Box -->
+            <form @submit.prevent="submitRsvpForm" class="space-y-5 p-8 border border-white/10 rounded-[35px] glass-panel shadow-2xl relative">
+              <span class="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-gold-500/40 rounded-tl-[35px] m-1"></span>
+              <span class="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-gold-500/40 rounded-br-[35px] m-1"></span>
+
+              <!-- Name Input -->
+              <div>
+                <label for="name-input" class="block font-sans text-[11px] font-bold text-gold-400 uppercase tracking-widest mb-1.5">
+                  Nama Lengkap
+                </label>
+                <input 
+                  id="name-input" 
+                  type="text" 
+                  required 
+                  x-model="form.name"
+                  placeholder="Masukkan nama Anda..." 
+                  class="w-full rounded-xl border border-white/10 bg-white/5 focus:bg-white/10 px-4 py-2.5 font-sans text-xs text-white placeholder-slate-400 focus:ring-1 focus:ring-gold-500 focus:border-gold-500 focus:outline-none transition-all duration-300"
+                />
+              </div>
+
+              <!-- Relationship context -->
+              <div>
+                <label for="relation-select" class="block font-sans text-[11px] font-bold text-gold-400 uppercase tracking-widest mb-1.5">
+                  Kategori Tamu
+                </label>
+                <select 
+                  id="relation-select" 
+                  x-model="form.relation"
+                  class="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-sans text-xs text-white focus:ring-1 focus:ring-gold-500 focus:border-gold-500 focus:outline-none transition-all duration-300 [&>option]:bg-emerald-950 [&>option]:text-white"
+                >
+                  <option value="Teman">Teman</option>
+                  <option value="Keluarga">Keluarga</option>
+                  <option value="Rekan Kerja">Rekan Kerja</option>
+                  <option value="Tangga/Tetangga">Tetangga</option>
+                </select>
+              </div>
+
+              <!-- Attendance buttons -->
+              <div>
+                <label class="block font-sans text-[11px] font-bold text-gold-400 uppercase tracking-widest mb-1.5">
+                  Konfirmasi Kehadiran
+                </label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button 
+                    type="button" 
+                    @click="form.attendance = 'Hadir'"
+                    :class="form.attendance === 'Hadir' ? 'bg-gradient-to-r from-gold-500 to-gold-400 text-emerald-950 border-gold-400 font-bold shadow-md' : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'"
+                    class="rounded-lg border px-1 py-2 text-center text-[10px] md:text-xs font-semibold tracking-wider transition-all duration-300 cursor-pointer"
+                  >
+                    Hadir
+                  </button>
+                  <button 
+                    type="button" 
+                    @click="form.attendance = 'Tidak Hadir'"
+                    :class="form.attendance === 'Tidak Hadir' ? 'bg-gradient-to-r from-gold-500 to-gold-400 text-emerald-950 border-gold-400 font-bold shadow-md' : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'"
+                    class="rounded-lg border px-1 py-2 text-center text-[10px] md:text-xs font-semibold tracking-wider transition-all duration-300 cursor-pointer"
+                  >
+                    Absen
+                  </button>
+                  <button 
+                    type="button" 
+                    @click="form.attendance = 'Ragu'"
+                    :class="form.attendance === 'Ragu' ? 'bg-gradient-to-r from-gold-500 to-gold-400 text-emerald-950 border-gold-400 font-bold shadow-md' : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'"
+                    class="rounded-lg border px-1 py-2 text-center text-[10px] md:text-xs font-semibold tracking-wider transition-all duration-300 cursor-pointer"
+                  >
+                    Ragu
+                  </button>
+                </div>
+              </div>
+
+              <!-- Message Textarea -->
+              <div>
+                <label for="message-textarea" class="block font-sans text-[11px] font-bold text-gold-400 uppercase tracking-widest mb-1.5">
+                  Pesan &amp; Doa Restu
+                </label>
+                <textarea 
+                  id="message-textarea" 
+                  rows="4" 
+                  required 
+                  x-model="form.message"
+                  placeholder="Tulis ucapan selamat dan doa terbaik Anda..." 
+                  class="w-full rounded-xl border border-white/10 bg-white/5 focus:bg-white/10 px-4 py-2.5 font-sans text-xs text-white placeholder-slate-400 focus:ring-1 focus:ring-gold-500 focus:border-gold-500 focus:outline-none transition-all duration-300 resize-none animate-none"
+                ></textarea>
+              </div>
+
+              <!-- Submit form button -->
+              <button 
+                id="btn-submit-rsvp" 
+                type="submit" 
+                class="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-emerald-950 hover:brightness-110 py-3 text-xs font-bold uppercase tracking-widest shadow-lg transition-all duration-300 cursor-pointer font-sans"
+              >
+                <i data-lucide="send" class="h-4 w-4 text-emerald-900"></i>
+                <span>Kirim Ucapan</span>
+              </button>
+
+              <!-- Success Alert Box -->
+              <div 
+                x-show="showFormSuccess" 
+                x-transition:enter="transition ease-out duration-300"
+                x-transition:enter-start="opacity-0 transform -translate-y-2"
+                class="mt-2 text-center p-2 rounded-xl bg-emerald-950/40 border border-gold-500/20 text-gold-300 text-[11px] font-semibold"
+              >
+                Terima kasih! Pesan dan konfirmasi Anda telah tersimpan.
+              </div>
+            </form>
+          </div>
+
+          <!-- Right side Guest wishing feed scroll -->
+          <div class="lg:col-span-7 flex flex-col h-full w-full">
+            <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <i data-lucide="users" class="h-5 w-5 text-gold-400"></i>
+                <h3 class="font-cinzel text-sm font-bold text-white uppercase tracking-widest">
+                  Ucapan &amp; Doa Restu (<span x-text="wishes.length">0</span>)
+                </h3>
+              </div>
+              <span class="text-[10px] text-slate-400 font-sans tracking-wide italic font-medium">
+                Scroll kebawah untuk melihat ucapan
+              </span>
+            </div>
+
+            <!-- Wishes Scrolling Stream -->
+            <div class="space-y-4 max-h-[515px] overflow-y-auto no-scrollbar pr-1 relative border border-white/10 rounded-[35px] bg-white/5 p-6 shadow-inner">
+              
+              <!-- Blank state indicator -->
+              <template x-if="wishes.length === 0">
+                <div class="h-32 flex items-center justify-center text-center">
+                  <p class="font-sans text-xs italic text-slate-400">Belum ada ucapan. Jadilah yang pertama memberikan doa restu!</p>
+                </div>
+              </template>
+
+              <!-- wishes list -->
+              <template x-for="(wish, index) in wishes" :key="index">
+                <div class="p-5 rounded-[22px] border border-white/5 bg-white/5 backdrop-blur-md shadow-md flex flex-col relative">
+                  
+                  <!-- badge status -->
+                  <div class="absolute top-4 right-4 flex items-center gap-1.5">
+                    <template x-if="wish.attendance === 'Hadir'">
+                      <span class="flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2 py-0.5 text-[9px] font-semibold">
+                        <i data-lucide="check-circle-2" class="h-2.5 w-2.5 text-emerald-400"></i>
+                        Hadir
+                      </span>
+                    </template>
+                    <template x-if="wish.attendance === 'Tidak Hadir'">
+                      <span class="rounded-full bg-red-500/10 text-red-300 border border-red-500/20 px-2 py-0.5 text-[9px] font-semibold">
+                        Absen
+                      </span>
+                    </template>
+                    <template x-if="wish.attendance === 'Ragu'">
+                      <span class="rounded-full bg-yellow-500/10 text-yellow-300 border border-yellow-500/20 px-2 py-0.5 text-[9px] font-semibold">
+                        Ragu
+                      </span>
+                    </template>
+                  </div>
+
+                  <!-- wish details -->
+                  <h4 class="font-serif text-sm font-bold text-white tracking-wide pr-18 capitalize" x-text="wish.name"></h4>
+                  <span class="font-sans text-[10px] font-semibold text-gold-400 mt-0.5 uppercase tracking-widest" x-text="wish.relation"></span>
+
+                  <p class="font-sans text-xs text-slate-200 leading-relaxed mt-2.5 border-t border-white/5 pt-2.5 whitespace-pre-wrap" x-text="wish.message"></p>
+
+                  <div class="flex items-center gap-1 text-[9px] text-slate-400 mt-3 align-baseline">
+                    <i data-lucide="clock" class="h-2.5 w-2.5"></i>
+                    <span x-text="formatDate(wish.createdAt)">Baru saja</span>
+                  </div>
+                </div>
+              </template>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- WEDDING FOOTER SECTION -->
+      <footer class="relative py-20 px-6 bg-emerald-950/40 backdrop-blur-md text-gold-100 overflow-hidden text-center border-t border-white/10">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-gold-400/5 rounded-full blur-[80px] pointer-events-none"></div>
+
+        <div class="relative max-w-lg mx-auto flex flex-col items-center">
+          <span class="font-signature text-5xl text-gold-400 animate-float-slow leading-none">Damar &amp; Wilda</span>
+          <p class="font-sans text-xs tracking-widest uppercase text-slate-400 mt-4 leading-relaxed max-w-sm">
+            Terima kasih atas segala do'a restu dan kedatangan Bapak/Ibu/Saudara/i sekalian.
+          </p>
+
+          <div class="flex items-center gap-2 mt-8">
+            <span class="h-[1px] w-8 bg-white/20"></span>
+            <i data-lucide="heart" class="h-4.5 w-4.5 text-gold-400 fill-gold-500/10"></i>
+            <span class="h-[1px] w-8 bg-white/20"></span>
+          </div>
+
+          <p class="text-[9px] uppercase tracking-[0.25em] text-slate-500 mt-8 font-sans">
+            &copy; 2026 @Salman.10 &amp; Designed Digital Invitation. All Rights Reserved.
+          </p>
+        </div>
+      </footer>
+
+      <!-- FLOATING CONTROLS: Sticky Bottom Navigator and Audio Button -->
+      <!-- Floating Audio Disk and track control button -->
+      <div class="fixed bottom-6 right-6 z-50 flex items-center">
+        <button 
+          id="bg-music-toggle" 
+          @click="toggleMusic"
+          :class="isPlaying ? 'animate-spin [animation-duration:8s]' : ''"
+          class="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-gold-300 border border-white/20 shadow-xl backdrop-blur-md hover:bg-white/20 hover:text-gold-400 transition-all duration-300 focus:outline-none cursor-pointer"
+          title="Play/Pause Music"
+        >
+          <template x-if="isPlaying">
+            <i data-lucide="music-4" class="h-4.5 w-4.5 text-gold-400"></i>
+          </template>
+          <template x-if="!isPlaying">
+            <i data-lucide="music-2" class="h-4.5 w-4.5 text-slate-400"></i>
+          </template>
+        </button>
+      </div>
+
+      <!-- Bottom Sticky Menu Navigator bar -->
+      <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-auto max-w-xs px-2">
+        <nav class="flex justify-between items-center gap-3 bg-white/10 border border-white/15 rounded-full py-2 px-4 shadow-2xl backdrop-blur-xl">
+          <a 
+            href="#banner" 
+            :class="activeSection === 'banner' ? 'text-gold-400 scale-110 bg-white/10' : 'text-slate-300 hover:text-white'"
+            class="flex flex-col items-center justify-center p-2 rounded-full transition-all duration-300 relative"
+          >
+            <i data-lucide="home" class="h-4.5 w-4.5"></i>
+          </a>
+          <a 
+            href="#couple" 
+            :class="activeSection === 'couple' ? 'text-gold-400 scale-110 bg-white/10' : 'text-slate-300 hover:text-white'"
+            class="flex flex-col items-center justify-center p-2 rounded-full transition-all duration-300 relative"
+          >
+            <i data-lucide="users-2" class="h-4.5 w-4.5"></i>
+          </a>
+          <a 
+            href="#events" 
+            :class="activeSection === 'events' ? 'text-gold-400 scale-110 bg-white/10' : 'text-slate-300 hover:text-white'"
+            class="flex flex-col items-center justify-center p-2 rounded-full transition-all duration-300 relative"
+          >
+            <i data-lucide="calendar" class="h-4.5 w-4.5"></i>
+          </a>
+          <a 
+            href="#gifts" 
+            :class="activeSection === 'gifts' ? 'text-gold-400 scale-110 bg-white/10' : 'text-slate-300 hover:text-white'"
+            class="flex flex-col items-center justify-center p-2 rounded-full transition-all duration-300 relative"
+          >
+            <i data-lucide="gift" class="h-4.5 w-4.5"></i>
+          </a>
+          <a 
+            href="#rsvp" 
+            :class="activeSection === 'rsvp' ? 'text-gold-400 scale-110 bg-white/10' : 'text-slate-300 hover:text-white'"
+            class="flex flex-col items-center justify-center p-2 rounded-full transition-all duration-300 relative"
+          >
+            <i data-lucide="message-square" class="h-4.5 w-4.5"></i>
+          </a>
+        </nav>
+      </div>
+
+    </div>
+
+    <!-- Page State Init script -->
+    <script>
+      function invitationState() {
+        return {
+          isOpened: false,
+          isPlaying: false,
+          guestName: '',
+          showGiftDetails: false,
+          copiedAccount: '',
+          copiedAddressText: 'Salin Alamat',
+          activeSection: 'banner',
+          form: {
+            name: '',
+            relation: 'Teman',
+            attendance: 'Hadir',
+            message: ''
+          },
+          wishes: [],
+          timer: {
+            days: '00',
+            hours: '00',
+            minutes: '00',
+            seconds: '00'
+          },
+          init() {
+            // Read guest name from parameter "?to=..."
+            const urlParams = new URLSearchParams(window.location.search);
+            this.guestName = urlParams.get('to') || '';
+            
+            // Read initial wishes from standard Storage
+            const savedWishes = localStorage.getItem('wedding_wishes_key');
+            if (savedWishes) {
+              this.wishes = JSON.parse(savedWishes);
+            } else {
+              // Pre-populate with beautiful sample wishes to make the feed lively
+              const samples = [
+                { name: 'Ahmad Faisal', relation: 'Keluarga', attendance: 'Hadir', message: 'Selamat menempuh hidup baru Damar dan Farah! Semoga menjadi keluarga yang sakinah, mawaddah, dan warahmah. Keberkahan senantiasa membersamai kalian berdua.', createdAt: new Date(Date.now() - 3600000 * 2).toISOString() },
+                { name: 'Diana Lestari', relation: 'Teman', attendance: 'Hadir', message: 'Happiest wedding Farah & Damar! So happy for you guys, can’t wait to celebrate on your special day. Semoga lancar sampai hari-H yaaa!', createdAt: new Date(Date.now() - 3600000 * 5).toISOString() }
+              ];
+              this.wishes = samples;
+              localStorage.setItem('wedding_wishes_key', JSON.stringify(samples));
+            }
+
+            // Scroll position tracking & navigation highlights
+            window.addEventListener('scroll', () => {
+              const sections = ['banner', 'couple', 'events', 'gifts', 'rsvp'];
+              const scrollPos = window.scrollY + 200;
+              for (const sec of sections) {
+                const el = document.getElementById(sec);
+                if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
+                  this.activeSection = sec;
+                  break;
+                }
+              }
+            });
+
+            // Start countdown clock
+            this.startCountdown();
+
+            // Initialize Lucide Icons initially
+            setTimeout(() => {
+              if (window.lucide) window.lucide.createIcons();
+            }, 100);
+          },
+          openInvitation() {
+            this.isOpened = true;
+            this.isPlaying = true;
+            
+            // Play audio track safely
+            const audio = document.getElementById('bg-[#bg-audio]') || document.getElementById('bg-audio');
+            if (audio) {
+              audio.play().catch(e => console.log("Audio play started with click context rules"));
+            }
+
+            // Reactively refresh lucide icons after frame is visible
+            setTimeout(() => {
+              if (window.lucide) window.lucide.createIcons();
+            }, 100);
+          },
+          toggleMusic() {
+            const audio = document.getElementById('bg-audio');
+            if (audio) {
+              if (this.isPlaying) {
+                audio.pause();
+                this.isPlaying = false;
+              } else {
+                audio.play();
+                this.isPlaying = true;
+              }
+            }
+          },
+          startCountdown() {
+            const targetDate = new Date('2026-06-13T08:00:00').getTime();
+            
+            const updateTimer = () => {
+              const now = new Date().getTime();
+              const diff = targetDate - now;
+              
+              if (diff <= 0) {
+                this.timer = { days: '00', hours: '00', minutes: '00', seconds: '00' };
+                return;
+              }
+              
+              const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+              const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+              const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+              const s = Math.floor((diff % (1000 * 60)) / 1000);
+              
+              this.timer = {
+                days: String(d).padStart(2, '0'),
+                hours: String(h).padStart(2, '0'),
+                minutes: String(m).padStart(2, '0'),
+                seconds: String(s).padStart(2, '0')
+              };
+            };
+            
+            updateTimer();
+            setInterval(updateTimer, 1000);
+          },
+          saveDate() {
+            const title = "Pernikahan Damar & Farah";
+            const details = "Acara Akad Nikah & Resepsi M. Damar Massaid & Farah Wilda Tsania";
+            const location = "Sego Dalem Resto, Pekalongan, Jawa Tengah";
+            const startDate = "20260613T080000";
+            const endDate = "20260613T170000";
+            
+            const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startDate}/${endDate}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+            window.open(calendarUrl, '_blank');
+          },
+          copyAddress() {
+            const address = "Sego Dalem Resto Pekalongan, Sebelah Purimas, Pekalongan, Jawa Tengah, Indonesia";
+            navigator.clipboard.writeText(address).then(() => {
+              this.copiedAddressText = "Tersalin!";
+              setTimeout(() => {
+                this.copiedAddressText = "Salin Alamat";
+              }, 2500);
+            }).catch(() => {
+              alert("Gagal menyalin alamat.");
+            });
+          },
+          copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+              this.copiedAccount = text;
+              setTimeout(() => {
+                this.copiedAccount = '';
+              }, 2500);
+            }).catch(() => {
+              alert("Gagal menyalin rekening.");
+            });
+          },
+          showFormSuccess: false,
+          submitRsvpForm() {
+            if (!this.form.name || !this.form.message) return;
+            
+            const newWish = {
+              name: this.form.name,
+              relation: this.form.relation,
+              attendance: this.form.attendance,
+              message: this.form.message,
+              createdAt: new Date().toISOString()
+            };
+            
+            // Push to feed state and update Storage
+            this.wishes.unshift(newWish);
+            localStorage.setItem('wedding_wishes_key', JSON.stringify(this.wishes));
+            
+            // Show alert box feedback
+            this.showFormSuccess = true;
+            
+            // Reset input fields
+            this.form.name = '';
+            this.form.message = '';
+            
+            setTimeout(() => {
+              this.showFormSuccess = false;
+            }, 4000);
+
+            // Re-render Lucide icons for checkmarks
+            setTimeout(() => {
+              if (window.lucide) window.lucide.createIcons();
+            }, 100);
+          },
+          formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const opt = { day: 'numeric', month: 'long', year: 'numeric' };
+            return date.toLocaleDateString('id-ID', opt);
+          }
+        };
+      }
+    </script>
+  </body>
+</html>
